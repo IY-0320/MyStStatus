@@ -26,7 +26,7 @@ export function mountPanel() {
     const el = document.createElement('div');
     el.id = 'myst-status-settings';
     el.innerHTML = `<div class="inline-drawer">
-        <div class="inline-drawer-toggle inline-drawer-header"><b>상태창 (MyStStatus)</b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
+        <div class="inline-drawer-toggle inline-drawer-header"><b>STATUS.exe</b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
         <div class="inline-drawer-content"><div class="myst-st-in">
             <label class="checkbox_label"><input type="checkbox" data-a="on"><span>상태창 켜기</span></label>
             <p class="myst-st-state" role="status"></p>
@@ -77,7 +77,7 @@ export function mountPanel() {
             if (!yes || !copyFromMst()) return;
             await restart();
             paint();
-            globalThis.toastr?.success('MST 상태창 설정을 가져왔어요.', 'MyStStatus');
+            globalThis.toastr?.success('MST 상태창 설정을 가져왔어요.', 'STATUS.exe');
         } else if (a === 'log') {
             const box = document.createElement('textarea');
             box.className = 'text_pole';

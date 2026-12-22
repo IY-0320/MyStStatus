@@ -1,4 +1,6 @@
-# MyStStatus
+# STATUS.exe (저장소 이름은 MyStStatus)
+
+- 화면에 보이는 이름은 **STATUS.exe** (사용자가 정함). 저장소·폴더·설정 키는 MyStStatus 그대로 둬요 (바꾸면 설정과 업데이트가 끊겨요).
 
 - 사용자와는 항상 한국어로, 쉬운 말로 이야기해요. 코드 주석은 영어, 화면 글은 한국어.
 - `modules/status-board/`와 `core/`의 chat-save·context·log·observer·patch, `tests/status*.cjs`는 **MyStTheme에서 복사한 것**이에요. 여기서 직접 고치지 말고 MyStTheme에서 고친 뒤 `sh tools/sync-from-mst.sh ../MyStTheme`로 가져와요.

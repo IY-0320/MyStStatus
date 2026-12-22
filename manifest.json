@@ -1,5 +1,5 @@
 {
-    "display_name": "MyStStatus (상태창)",
+    "display_name": "STATUS.exe",
     "loading_order": 100,
     "js": "index.js",
     "css": "panel.css",

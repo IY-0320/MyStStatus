@@ -60,7 +60,7 @@ async function start() {
         await ctx?.dispose();
         link?.remove();
         setState({ status: 'error', error: error?.message ?? String(error) });
-        globalThis.toastr?.error('상태창을 켜지 못했어요.', 'MyStStatus');
+        globalThis.toastr?.error('상태창을 켜지 못했어요.', 'STATUS.exe');
     }
 }
 
