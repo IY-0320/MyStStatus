@@ -7,4 +7,5 @@
 #myst-status-settings .myst-st-state { margin: 0; font-size: 0.9em; opacity: 0.75; }
 #myst-status-settings .myst-st-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 #myst-status-settings .myst-st-f .text_pole { width: 8em; flex: none; margin: 0; }
+#myst-status-settings .myst-st-f select.text_pole { width: auto; max-width: 65%; }
 #myst-status-settings .myst-st-row { display: flex; flex-wrap: wrap; gap: 8px; }

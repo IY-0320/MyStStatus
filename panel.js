@@ -1,7 +1,7 @@
 // The settings strip in SillyTavern's Extensions drawer.
 
-import { OPTIONS, copyFromMst, getModuleRecord, mstHasSettings, saveSettings, setModuleOption } from './core/settings.js';
-import { getModuleState, notifyOptionChange, onState, restart, syncModules } from './core/loader.js';
+import { OPTIONS, getModuleRecord, saveSettings, setModuleOption } from './core/settings.js';
+import { getModuleState, notifyOptionChange, onState, syncModules } from './core/loader.js';
 import { formatEntries } from './core/log.js';
 
 const TEXT = {
@@ -33,7 +33,6 @@ export function mountPanel() {
             <button type="button" class="menu_button" data-a="open"><i class="fa-solid fa-gear"></i> 항목·연결 프로필·모양 정하기</button>
             ${OPTIONS.map(field).join('')}
             <div class="myst-st-row">
-                <button type="button" class="menu_button" data-a="copy">MST 상태창 설정 가져오기</button>
                 <button type="button" class="menu_button" data-a="log">기록 보기</button>
             </div>
         </div></div></div>`;
@@ -47,7 +46,6 @@ export function mountPanel() {
         el.querySelector('.myst-st-state').textContent = TEXT[status];
         q('open').disabled = status !== 'on';
         q('open').classList.toggle('disabled', status !== 'on');
-        q('copy').hidden = !mstHasSettings();
         for (const o of OPTIONS) {
             const f = el.querySelector(`[data-o="${o.key}"]`);
             if (o.type === 'bool') f.checked = rec.options[o.key];
@@ -67,17 +65,11 @@ export function mountPanel() {
             notifyOptionChange('', o);
         }
     });
-    el.addEventListener('click', async (e) => {
+    el.addEventListener('click', (e) => {
         const a = e.target.closest('button[data-a]')?.dataset.a;
         const c = SillyTavern.getContext();
         if (a === 'open') {
             getModuleState().mod?._test.openSettings();
-        } else if (a === 'copy') {
-            const yes = await c.Popup.show.confirm('MST 상태창 설정 가져오기', '이 확장의 상태창 설정이 MST 것으로 바뀌어요. MST 쪽은 그대로 있어요.', { okButton: '가져오기', cancelButton: '취소' });
-            if (!yes || !copyFromMst()) return;
-            await restart();
-            paint();
-            globalThis.toastr?.success('MST 상태창 설정을 가져왔어요.', 'STATUS.exe');
         } else if (a === 'log') {
             const box = document.createElement('textarea');
             box.className = 'text_pole';
@@ -88,7 +80,5 @@ export function mountPanel() {
         }
     });
     onState(paint);
-    // MyStTheme's settings may have changed since; look again when the strip is opened
-    el.querySelector('.inline-drawer-toggle').addEventListener('click', paint);
     paint();
 }

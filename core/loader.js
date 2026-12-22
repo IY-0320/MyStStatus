@@ -91,15 +91,6 @@ export function syncModules() {
     return syncing;
 }
 
-/** Stop and start again (after its settings were replaced). */
-export function restart() {
-    syncing = syncing.then(async () => {
-        if (state.status === 'on') { await stop(); setState({ status: 'off' }); }
-        await runSync();
-    });
-    return syncing;
-}
-
 export function notifyOptionChange(id, key) {
     if (state.status === 'on') state.mod.onOptionChange?.(state.ctx, key);
 }

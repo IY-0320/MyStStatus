@@ -56,10 +56,9 @@ const check = (label, ok, extra = '') => { console.log(`  ${ok ? 'ok  ' : 'FAIL'
     await page.fill('#myst-status-settings [data-o="history"]', '99');
     await page.dispatchEvent('#myst-status-settings [data-o="history"]', 'change');
     check('number is kept in range', await page.inputValue('#myst-status-settings [data-o="history"]') === '30');
-    await page.click('#myst-status-settings [data-a="copy"]');
-    await page.locator('dialog[open] .popup-button-ok').click();
-    await page.waitForTimeout(800);
-    check('copy button brings the settings back', await page.inputValue('#myst-status-settings [data-o="history"]') === '9' && await status() === 'on');
+    const cutText = await page.evaluate(() => { const e = document.querySelector('#myst-status-settings [data-o="place"]'); e.value = 'hide'; const f = getComputedStyle(e); const g = document.createElement('canvas').getContext('2d'); g.font = f.font; return e.clientWidth - parseFloat(f.paddingLeft) - parseFloat(f.paddingRight) - g.measureText('본문에 안 보이기').width; });
+    check('longest choice is not cut', cutText >= 0, String(Math.round(cutText)));
+    if (process.env.SHOT_DIR) await page.locator('#myst-status-settings').screenshot({ path: `${process.env.SHOT_DIR}/host-panel.png` });
     await page.click('#myst-status-settings [data-a="open"]');
     check('settings dialog opens', await page.locator('.mst-sb-set').waitFor({ timeout: 5000 }).then(() => true, () => false));
     await page.locator('dialog[open] .popup-button-cancel').click();
