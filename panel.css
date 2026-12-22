@@ -1,0 +1,10 @@
+/* on an inner box: SillyTavern opens and closes .inline-drawer-content itself */
+#myst-status-settings .myst-st-in { display: flex; flex-direction: column; gap: 8px; }
+#myst-status-settings .checkbox_label { align-items: flex-start; }
+#myst-status-settings .checkbox_label input { flex: none; margin-top: 3px; }
+#myst-status-settings .menu_button { width: auto; min-height: 36px; margin: 0; padding: 6px 12px; white-space: normal; }
+#myst-status-settings [hidden] { display: none; }
+#myst-status-settings .myst-st-state { margin: 0; font-size: 0.9em; opacity: 0.75; }
+#myst-status-settings .myst-st-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#myst-status-settings .myst-st-f .text_pole { width: 8em; flex: none; margin: 0; }
+#myst-status-settings .myst-st-row { display: flex; flex-wrap: wrap; gap: 8px; }

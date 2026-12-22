@@ -1,0 +1,10 @@
+{
+    "display_name": "MyStStatus (상태창)",
+    "loading_order": 100,
+    "js": "index.js",
+    "css": "panel.css",
+    "author": "iy-0320",
+    "version": "0.1.0",
+    "homePage": "https://github.com/iy-0320/MyStStatus",
+    "auto_update": false
+}
