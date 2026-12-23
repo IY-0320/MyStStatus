@@ -37,7 +37,7 @@ export function mountPanel() {
     const el = document.createElement('div');
     el.id = 'myst-status-settings';
     el.innerHTML = `<div class="inline-drawer">
-        <div class="inline-drawer-toggle inline-drawer-header"><b>STATUS.exe</b><button type="button" class="myst-st-ver" data-a="changes" title="업데이트 내역 보기">v${VERSION}</button><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
+        <div class="inline-drawer-toggle inline-drawer-header"><b>STATUS.exe<button type="button" class="myst-st-ver" data-a="changes" title="업데이트 내역 보기"><span>${VERSION}</span></button></b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
         <div class="inline-drawer-content"><div class="myst-st-in">
             <label class="checkbox_label"><input type="checkbox" data-a="on"><span>상태창 켜기</span></label>
             <p class="myst-st-state" role="status"></p>

@@ -51,10 +51,12 @@ const check = (label, ok, extra = '') => { console.log(`  ${ok ? 'ok  ' : 'FAIL'
     const want = require('../manifest.json').version;
     await page.locator('#myst-status-settings').scrollIntoViewIfNeeded();
     const ver = page.locator('#myst-status-settings [data-a="changes"]');
-    check('version next to the name is the one in the manifest', await ver.textContent() === `v${want}`, await ver.textContent());
+    check('version next to the name is the one in the manifest', await ver.textContent() === want, await ver.textContent());
     const size = await ver.boundingBox();
     const head = await page.locator('#myst-status-settings .inline-drawer-header').boundingBox();
     check('version is easy to touch and stays in the header', size.height >= 32 && size.width >= 44 && size.x + size.width < head.x + head.width - 24, `${Math.round(size.width)}x${Math.round(size.height)}`);
+    const gap = await page.evaluate(() => { const h = document.querySelector('#myst-status-settings .inline-drawer-header'); h.style.gap = '20px'; const r = document.createRange(); r.selectNodeContents(h.querySelector('b').firstChild); const g = h.querySelector('.myst-st-ver span').getBoundingClientRect().left - r.getBoundingClientRect().right; h.style.gap = ''; return Math.round(g); });
+    check('version stays close to the name in any theme', gap >= 6 && gap <= 11, String(gap));
     if (process.env.SHOT_DIR) await page.locator('#myst-status-settings').screenshot({ path: `${process.env.SHOT_DIR}/host-version.png` });
     await ver.tap();
     await page.waitForSelector('dialog[open] .myst-st-log');
