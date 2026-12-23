@@ -3,6 +3,7 @@
 import { OPTIONS, getModuleRecord, saveSettings, setModuleOption } from './core/settings.js';
 import { getModuleState, notifyOptionChange, onState, syncModules } from './core/loader.js';
 import { formatEntries } from './core/log.js';
+import { CHANGES, VERSION } from './core/changes.js';
 
 const TEXT = {
     off: '꺼져 있어요.',
@@ -20,13 +21,23 @@ function field(o) {
     return `<label class="myst-st-f"><span>${o.label}</span>${input}</label>`;
 }
 
+function showChanges() {
+    const c = SillyTavern.getContext();
+    const box = document.createElement('div');
+    box.className = 'myst-st-log';
+    box.innerHTML = `<h3>STATUS.exe 업데이트 내역</h3>${CHANGES.map((v) => `<section>
+        <h4>v${v.version}${v.version === VERSION ? ' <span>지금 버전</span>' : ''}<small>${v.date}</small></h4>
+        <ul>${v.items.map((t) => `<li>${t}</li>`).join('')}</ul></section>`).join('')}`;
+    c.callGenericPopup(box, c.POPUP_TYPE.TEXT, '', { okButton: '닫기', allowVerticalScrolling: true });
+}
+
 export function mountPanel() {
     const host = document.getElementById('extensions_settings2') || document.getElementById('extensions_settings');
     if (!host || document.getElementById('myst-status-settings')) return;
     const el = document.createElement('div');
     el.id = 'myst-status-settings';
     el.innerHTML = `<div class="inline-drawer">
-        <div class="inline-drawer-toggle inline-drawer-header"><b>STATUS.exe</b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
+        <div class="inline-drawer-toggle inline-drawer-header"><b>STATUS.exe</b><button type="button" class="myst-st-ver" data-a="changes" title="업데이트 내역 보기">v${VERSION}</button><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
         <div class="inline-drawer-content"><div class="myst-st-in">
             <label class="checkbox_label"><input type="checkbox" data-a="on"><span>상태창 켜기</span></label>
             <p class="myst-st-state" role="status"></p>
@@ -67,6 +78,11 @@ export function mountPanel() {
     });
     el.addEventListener('click', (e) => {
         const a = e.target.closest('button[data-a]')?.dataset.a;
+        if (a === 'changes') {
+            e.stopPropagation(); // it sits in the header: the strip must not open or close
+            showChanges();
+            return;
+        }
         const c = SillyTavern.getContext();
         if (a === 'open') {
             getModuleState().mod?._test.openSettings();

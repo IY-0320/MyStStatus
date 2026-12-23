@@ -9,3 +9,14 @@
 #myst-status-settings .myst-st-f .text_pole { width: 8em; flex: none; margin: 0; }
 #myst-status-settings .myst-st-f select.text_pole { width: auto; max-width: 65%; }
 #myst-status-settings .myst-st-row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* version next to the name; pressing it shows what changed */
+#myst-status-settings .myst-st-ver { margin: -6px auto -6px 4px; min-width: 44px; min-height: 36px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; font-size: 0.8em; opacity: 0.7; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+#myst-status-settings .myst-st-ver:hover, #myst-status-settings .myst-st-ver:focus-visible { opacity: 1; }
+.myst-st-log { text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
+.myst-st-log h3 { margin: 0 0 12px; font-size: 1.1em; }
+.myst-st-log section + section { margin-top: 14px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.myst-st-log h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1em; }
+.myst-st-log h4 span { padding: 1px 7px; border: 1px solid currentColor; border-radius: 3px; font-size: 0.7em; font-weight: normal; }
+.myst-st-log h4 small { margin-left: auto; font-weight: normal; opacity: 0.65; }
+.myst-st-log ul { margin: 0; padding-left: 1.2em; }
+.myst-st-log li { margin: 4px 0; line-height: 1.5; }

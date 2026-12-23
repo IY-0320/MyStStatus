@@ -47,6 +47,24 @@ const check = (label, ok, extra = '') => { console.log(`  ${ok ? 'ok  ' : 'FAIL'
     await page.evaluate(() => { document.querySelector('#extensions-settings-button .drawer-toggle').click(); });
     await page.waitForTimeout(700);
     check('strip starts closed', !(await page.locator('#myst-status-settings [data-a="open"]').isVisible()));
+    // version next to the name, what changed on a tap
+    const want = require('../manifest.json').version;
+    await page.locator('#myst-status-settings').scrollIntoViewIfNeeded();
+    const ver = page.locator('#myst-status-settings [data-a="changes"]');
+    check('version next to the name is the one in the manifest', await ver.textContent() === `v${want}`, await ver.textContent());
+    const size = await ver.boundingBox();
+    const head = await page.locator('#myst-status-settings .inline-drawer-header').boundingBox();
+    check('version is easy to touch and stays in the header', size.height >= 32 && size.width >= 44 && size.x + size.width < head.x + head.width - 24, `${Math.round(size.width)}x${Math.round(size.height)}`);
+    if (process.env.SHOT_DIR) await page.locator('#myst-status-settings').screenshot({ path: `${process.env.SHOT_DIR}/host-version.png` });
+    await ver.tap();
+    await page.waitForSelector('dialog[open] .myst-st-log');
+    await page.waitForTimeout(600);
+    const list = await page.evaluate(() => { const e = document.querySelector('dialog[open] .myst-st-log'); return { first: e.querySelector('h4').textContent, n: e.querySelectorAll('section').length, over: e.scrollWidth - e.clientWidth }; });
+    check('a tap shows what changed, newest first', list.first.startsWith(`v${want} `) && list.n >= 2 && list.over <= 0, JSON.stringify(list));
+    if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/host-changes.png` });
+    await page.locator('dialog[open] .popup-button-ok').tap();
+    await page.waitForTimeout(500);
+    check('and the strip stays closed', !(await page.locator('#myst-status-settings [data-a="open"]').isVisible()));
     await page.evaluate(() => { document.querySelector('#myst-status-settings .inline-drawer-toggle').click(); });
     await page.waitForTimeout(700);
     await page.locator('#myst-status-settings').scrollIntoViewIfNeeded();
