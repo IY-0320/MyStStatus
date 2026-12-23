@@ -11,7 +11,7 @@ try {
     loadSettings();
     const { eventSource, eventTypes } = SillyTavern.getContext();
     // after SillyTavern is ready, so its start is not slowed down
-    eventSource.on(eventTypes.APP_READY, async () => {
+    const start = async () => {
         try {
             (await import('./panel.js')).mountPanel();
         } catch (error) {
@@ -19,7 +19,9 @@ try {
         }
         watchMst();
         await syncModules();
-    });
+    };
+    // not returned: SillyTavern waits for each listener before it tells the next extension
+    eventSource.on(eventTypes.APP_READY, () => { start().catch((error) => log.error('Start failed', error)); });
 } catch (error) {
     log.error('Start failed', error);
 }
