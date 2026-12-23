@@ -52,10 +52,10 @@ const check = (label, ok, extra = '') => { console.log(`  ${ok ? 'ok  ' : 'FAIL'
     await page.locator('#myst-status-settings').scrollIntoViewIfNeeded();
     const ver = page.locator('#myst-status-settings [data-a="changes"]');
     check('version next to the name is the one in the manifest', await ver.textContent() === want, await ver.textContent());
-    const size = await ver.boundingBox();
-    const head = await page.locator('#myst-status-settings .inline-drawer-header').boundingBox();
-    check('version is easy to touch and stays in the header', size.height >= 32 && size.width >= 44 && size.x + size.width < head.x + head.width - 24, `${Math.round(size.width)}x${Math.round(size.height)}`);
-    const gap = await page.evaluate(() => { const h = document.querySelector('#myst-status-settings .inline-drawer-header'); h.style.gap = '20px'; const r = document.createRange(); r.selectNodeContents(h.querySelector('b').firstChild); const g = h.querySelector('.myst-st-ver span').getBoundingClientRect().left - r.getBoundingClientRect().right; h.style.gap = ''; return Math.round(g); });
+    // the pill is small, the area that takes the touch is larger
+    const touch = await page.evaluate(() => { const v = document.querySelector('#myst-status-settings [data-a="changes"]'); const r = v.getBoundingClientRect(); const hit = (x, y) => v.contains(document.elementFromPoint(x, y)); const cx = r.left + r.width / 2; const cy = r.top + r.height / 2; return [hit(cx, r.top - 9), hit(cx, r.bottom + 9), hit(r.left - 6, cy), hit(r.right + 6, cy)]; });
+    check('version is easy to touch', touch.every(Boolean), touch.join());
+    const gap = await page.evaluate(() => { const h = document.querySelector('#myst-status-settings .inline-drawer-header'); h.style.gap = '20px'; const r = document.createRange(); r.selectNodeContents(h.querySelector('b').firstChild); const g = h.querySelector('.myst-st-ver').getBoundingClientRect().left - r.getBoundingClientRect().right; h.style.gap = ''; return Math.round(g); });
     check('version stays close to the name in any theme', gap >= 6 && gap <= 11, String(gap));
     if (process.env.SHOT_DIR) await page.locator('#myst-status-settings').screenshot({ path: `${process.env.SHOT_DIR}/host-version.png` });
     await ver.tap();

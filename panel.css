@@ -10,11 +10,12 @@
 #myst-status-settings .myst-st-f select.text_pole { width: auto; max-width: 65%; }
 #myst-status-settings .myst-st-row { display: flex; flex-wrap: wrap; gap: 8px; }
 /* version next to the name; pressing it shows what changed */
-#myst-status-settings .inline-drawer-header > b { display: inline-flex; align-items: center; }
-#myst-status-settings .myst-st-ver { display: inline-flex; align-items: center; margin: -8px 0; min-width: 44px; min-height: 36px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-#myst-status-settings .myst-st-ver span { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 99px; font-size: 0.75em; font-weight: normal; line-height: 1.3; white-space: nowrap; color: color-mix(in srgb, currentColor 65%, transparent); }
-#myst-status-settings .myst-st-ver span::after { content: ""; width: 5px; height: 5px; margin-right: 2px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
-#myst-status-settings .myst-st-ver:is(:hover, :focus-visible, :active) span { background: color-mix(in srgb, currentColor 10%, transparent); }
+#myst-status-settings { --st-fg: var(--SmartThemeBodyColor, #e7e7e7); }
+#myst-status-settings .inline-drawer-header > b { display: inline-flex; align-items: baseline; gap: 8px; }
+#myst-status-settings .myst-st-ver { box-sizing: border-box; appearance: none; position: relative; display: inline-flex; align-items: center; align-self: center; gap: 4px; margin: -4px 0; padding: 1px 7px; border: 1px solid color-mix(in srgb, var(--st-fg) 14%, transparent); border-radius: 999px; background: transparent; color: color-mix(in srgb, var(--st-fg) 66%, transparent); font-family: inherit; font-size: 10.5px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: middle; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s; }
+#myst-status-settings .myst-st-ver::after { content: ''; position: absolute; inset: -11px -8px; }
+#myst-status-settings .myst-st-ver > i { font-size: 7px; opacity: .7; }
+#myst-status-settings .myst-st-ver:is(:hover, :active, :focus-visible) { background: color-mix(in srgb, var(--st-fg) 6%, transparent); color: var(--st-fg); }
 .myst-st-log { text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
 .myst-st-log h3 { margin: 0 0 12px; font-size: 1.1em; }
 .myst-st-log section + section { margin-top: 14px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
