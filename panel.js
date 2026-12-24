@@ -31,6 +31,16 @@ function showChanges() {
     c.callGenericPopup(box, c.POPUP_TYPE.TEXT, '', { okButton: '닫기', allowVerticalScrolling: true });
 }
 
+// Whether a press on the header was meant for the version. Measured from where the number is seen, not from
+// which element was hit: some themes unposition or stretch the button, and then it catches the whole header.
+function onVersion(e, button) {
+    if (!e.detail && !e.clientX && !e.clientY) return button.contains(e.target); // Enter or space
+    const text = document.createRange();
+    text.selectNodeContents(button.firstElementChild);
+    const r = text.getBoundingClientRect();
+    return e.clientX >= r.left - 16 && e.clientX <= r.right + 26 && e.clientY >= r.top - 13 && e.clientY <= r.bottom + 13;
+}
+
 export function mountPanel() {
     const host = document.getElementById('extensions_settings2') || document.getElementById('extensions_settings');
     if (!host || document.getElementById('myst-status-settings')) return;
@@ -77,12 +87,15 @@ export function mountPanel() {
         }
     });
     el.addEventListener('click', (e) => {
-        const a = e.target.closest('button[data-a]')?.dataset.a;
-        if (a === 'changes') {
-            e.stopPropagation(); // it sits in the header: the strip must not open or close
+        const head = e.target.closest('.inline-drawer-header');
+        if (head) {
+            // the version sits in the header: a press on it must not open or close the strip
+            if (!onVersion(e, q('changes'))) return;
+            e.stopPropagation();
             showChanges();
             return;
         }
+        const a = e.target.closest('button[data-a]')?.dataset.a;
         const c = SillyTavern.getContext();
         if (a === 'open') {
             getModuleState().mod?._test.openSettings();
