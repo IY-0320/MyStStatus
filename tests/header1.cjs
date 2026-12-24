@@ -7,6 +7,7 @@ let failed = 0;
 const check = (label, ok, extra = '') => { console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${label}${extra ? ` (${extra})` : ''}`); if (!ok) failed++; };
 const H = '.inline-drawer-header';
 const THEMES = {
+    'like the user theme': `${H} { position: relative; } ${H} * { position: static; } ${H} button { position: static !important; } ${H} b i, ${H} b [class*="fa-"] { position: absolute !important; left: 22px !important; font-size: 13px !important; } ${H}:has(b i) b { padding-left: 34px; }`,
     'no theme': '',
     'icons moved to the left edge, nothing positioned': `${H} { position: relative; } ${H} *, ${H} *::before { position: static !important; } ${H} b i { position: absolute !important; left: 14px !important; font-size: 13px !important; } ${H} b { padding-left: 34px; }`,
     'the same, arrow without its own layer': `${H} { position: relative; } ${H} *, ${H} *::before { position: static !important; filter: none !important; opacity: 1 !important; transform: none !important; } ${H} b i { position: absolute !important; left: 14px !important; }`,
@@ -58,10 +59,16 @@ const THEMES = {
             for (const n of names) { const got = await press(n); if (got !== want) bad.push(`${n}: ${got}`); }
             check(`${device}, ${label}`, !bad.length, bad.join(', '));
         };
-        for (const [name, css] of Object.entries(THEMES)) {
+        let plain = null;
+        for (const [name, css] of Object.entries(THEMES).sort((a, b) => !!a[1] - !!b[1])) {
             await page.evaluate((css) => { let s = document.getElementById('t-css'); if (!s) { s = document.createElement('style'); s.id = 't-css'; document.head.append(s); } s.textContent = css; }, css);
             await all(['name', 'middle', 'arrow'], 'open', `${name}: a press on the header opens the strip`);
             await all(['version'], 'history', `${name}: the version shows the history`);
+            await spots();
+            const look = await page.evaluate(() => { const h = document.querySelector('#myst-status-settings .inline-drawer-header'); const v = h.querySelector('.myst-st-ver'); const t = document.createRange(); t.selectNodeContents(h.querySelector('b').firstChild); return { icons: v.querySelectorAll('i, [class*="fa-"]').length, width: Math.round(v.getBoundingClientRect().width), name: Math.round(t.getBoundingClientRect().left - h.getBoundingClientRect().left) }; });
+            if (process.env.SHOT_DIR && name.startsWith('like')) await page.locator('#myst-status-settings').screenshot({ path: `${process.env.SHOT_DIR}/header1-${device}-theme.png` });
+            if (!css) plain = look;
+            else if (name.startsWith('like')) check(`${device}, ${name}: the arrow stays in the button and the name in its place`, !look.icons && look.width === plain.width && look.name === plain.name, JSON.stringify([look, plain]));
             if (css) continue;
             await all(['above', 'below', 'left', 'right'], 'history', 'a press just beside the version counts too');
             for (const key of ['Enter', 'Space']) {
